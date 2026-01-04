@@ -1,0 +1,865 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Happy Birthday My Love</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Pacifico&family=Playfair+Display:wght@400;600;700&family=Montserrat:wght@300;400;500;600&family=Dosis:wght@400;500;600&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            background: linear-gradient(135deg, #f5f0ff 0%, #e6e6fa 100%);
+            color: #333;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+            font-family: 'Montserrat', sans-serif;
+        }
+        
+        .container {
+            width: 95%;
+            max-width: 1200px;
+            background: white;
+            border-radius: 25px;
+            box-shadow: 0 20px 50px rgba(150, 112, 219, 0.15);
+            overflow: hidden;
+            position: relative;
+            min-height: 650px;
+            border: 1px solid #e6e6fa;
+        }
+        
+        .page {
+            padding: 40px;
+            display: none;
+            flex-direction: column;
+            align-items: center;
+            min-height: 650px;
+            opacity: 0;
+            transition: opacity 1s ease;
+            position: relative;
+        }
+        
+        .active {
+            display: flex;
+            opacity: 1;
+        }
+        
+        /* Photo Page Styles */
+        #photoPage {
+            background: linear-gradient(135deg, #4b0082 0%, #9370db 100%);
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .photo-frame {
+            width: 500px;
+            height: 400px;
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.2);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+            border: 15px solid white;
+            margin-bottom: 40px;
+            animation: photoReveal 1.5s ease-out;
+        }
+        
+        .photo-placeholder {
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(45deg, #e6e6fa, #f5f0ff);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            color: #9370db;
+            font-size: 1.2rem;
+        }
+        
+        .photo-placeholder i {
+            font-size: 4rem;
+            margin-bottom: 20px;
+            color: #d8bfd8;
+        }
+        
+        .birthday-tingi {
+            font-family: 'Pacifico', cursive;
+            font-size: 4.5rem;
+            color: #ffd700;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+            margin-top: 20px;
+            animation: pulse 2s infinite;
+        }
+        
+        /* Page 1 Styles */
+        #page1 header {
+            text-align: center;
+            padding: 40px 20px;
+            background: linear-gradient(to right, #9370db, #b19cd9);
+            color: white;
+            position: relative;
+            width: 100%;
+            border-bottom: 3px solid #ffd1dc;
+        }
+        
+        h1 {
+            font-size: 4rem;
+            margin-bottom: 15px;
+            font-family: 'Pacifico', cursive;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.2);
+            color: white;
+        }
+        
+        h2 {
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+            color: #fff;
+            text-align: center;
+            font-family: 'Playfair Display', serif;
+            font-weight: 700;
+        }
+        
+        .subtitle {
+            font-size: 1.3rem;
+            color: #f5f0ff;
+            margin-top: 10px;
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 400;
+        }
+        
+        /* Heart Tree Animation */
+        .heart-tree {
+            position: absolute;
+            top: 20px;
+            right: -300px;
+            height: 300px;
+            width: 300px;
+            animation: slideIn 2s ease-out forwards;
+            animation-delay: 1s;
+            z-index: 2;
+        }
+        
+        .heart {
+            position: absolute;
+            color: #ffb6c1;
+            font-size: 24px;
+            opacity: 0.8;
+        }
+        
+        .universe-text {
+            font-size: 2.8rem;
+            color: #4b0082;
+            text-align: center;
+            margin-top: 40px;
+            font-family: 'Playfair Display', serif;
+            font-weight: 600;
+            opacity: 0;
+            animation: fadeIn 1s ease-out forwards;
+            animation-delay: 2.5s;
+        }
+        
+        .time-counter {
+            display: flex;
+            justify-content: center;
+            gap: 40px;
+            margin-top: 30px;
+            opacity: 0;
+            animation: fadeIn 1s ease-out forwards;
+            animation-delay: 3s;
+        }
+        
+        .time-unit {
+            text-align: center;
+        }
+        
+        .time-number {
+            font-size: 3.2rem;
+            font-weight: bold;
+            color: #9370db;
+            font-family: 'Playfair Display', serif;
+            font-weight: 700;
+        }
+        
+        .time-label {
+            font-size: 1.3rem;
+            color: #666;
+            margin-top: 5px;
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 500;
+        }
+        
+        /* Page 2 Styles - Lavender theme */
+        #page2 {
+            background: linear-gradient(to bottom, #f9f7ff, #f0ebff);
+            color: #4b0082;
+        }
+        
+        #page2 header {
+            text-align: center;
+            padding: 30px 20px;
+            background: linear-gradient(to right, #d8bfd8, #e6e6fa);
+            color: #4b0082;
+            position: relative;
+            width: 100%;
+            border-radius: 15px;
+            margin-bottom: 20px;
+            border: 2px solid #d8bfd8;
+        }
+        
+        #page2 h2 {
+            color: #4b0082;
+            font-family: 'Playfair Display', serif;
+            font-weight: 700;
+            font-size: 2.8rem;
+        }
+        
+        #page2 .letter {
+            background: white;
+            color: #333;
+            padding: 30px;
+            border-radius: 20px;
+            margin: 20px 0;
+            box-shadow: 0 10px 30px rgba(150, 112, 219, 0.1);
+            line-height: 1.8;
+            width: 100%;
+            font-family: 'Dosis', sans-serif;
+            font-size: 1.3rem;
+            border-left: 5px solid #9370db;
+            max-width: 800px;
+            font-weight: 500;
+        }
+        
+        #page2 .letter h3 {
+            color: #9370db;
+            margin-bottom: 20px;
+            font-size: 1.9rem;
+            font-family: 'Playfair Display', serif;
+            font-weight: 600;
+            border-bottom: 2px solid #e6e6fa;
+            padding-bottom: 10px;
+        }
+        
+        #page2 .btn {
+            background: linear-gradient(to right, #9370db, #b19cd9);
+            color: white;
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 600;
+            border: none;
+        }
+        
+        /* Page 3 Styles - Birthday counter */
+        #page3 {
+            background: linear-gradient(to bottom, #fff, #f9f7ff);
+            color: #4b0082;
+            text-align: center;
+            justify-content: center;
+            position: relative;
+        }
+        
+        #page3 header {
+            text-align: center;
+            padding: 25px;
+            background: linear-gradient(to right, #e6e6fa, #d8bfd8);
+            color: #4b0082;
+            position: relative;
+            width: 100%;
+            border-radius: 15px;
+            margin-bottom: 40px;
+            border: 2px solid #d8bfd8;
+        }
+        
+        #page3 h2 {
+            color: #4b0082;
+            font-family: 'Playfair Display', serif;
+            font-weight: 700;
+            font-size: 2.8rem;
+        }
+        
+        .birthday-counter {
+            font-family: 'Playfair Display', serif;
+            font-size: 2.5rem;
+            margin: 30px 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-direction: column;
+            gap: 20px;
+        }
+        
+        .counter-text {
+            font-size: 2.2rem;
+            color: #9370db;
+            margin-bottom: 10px;
+            font-family: 'Playfair Display', serif;
+            font-weight: 600;
+        }
+        
+        .days-number {
+            font-size: 5.5rem;
+            color: #4b0082;
+            font-weight: bold;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.1);
+            font-family: 'Pacifico', cursive;
+        }
+        
+        .days-label {
+            font-size: 1.6rem;
+            color: #666;
+            margin-top: 10px;
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 500;
+        }
+        
+        .happy-days-counter {
+            background: white;
+            padding: 30px;
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(150, 112, 219, 0.1);
+            margin-top: 40px;
+            max-width: 600px;
+            border: 2px solid #e6e6fa;
+        }
+        
+        #page3 .btn {
+            background: linear-gradient(to right, #9370db, #b19cd9);
+            color: white;
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 600;
+            margin-top: 40px;
+            border: none;
+        }
+        
+        /* Balloons */
+        .balloons {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            top: 0;
+            left: 0;
+            pointer-events: none;
+            overflow: hidden;
+        }
+        
+        .balloon {
+            position: absolute;
+            font-size: 40px;
+            animation: floatUp 15s linear infinite;
+            opacity: 0.8;
+        }
+        
+        /* Buttons */
+        .btn {
+            background: linear-gradient(to right, #9370db, #b19cd9);
+            color: white;
+            border: none;
+            padding: 18px 45px;
+            border-radius: 50px;
+            font-size: 1.3rem;
+            font-weight: 600;
+            cursor: pointer;
+            box-shadow: 0 10px 20px rgba(147, 112, 219, 0.2);
+            transition: all 0.3s ease;
+            margin-top: 30px;
+            font-family: 'Montserrat', sans-serif;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 15px 25px rgba(147, 112, 219, 0.3);
+            background: linear-gradient(to right, #b19cd9, #9370db);
+        }
+        
+        .btn:active {
+            transform: translateY(-1px);
+        }
+        
+        /* Wish form */
+        .wish-form {
+            background: white;
+            padding: 40px;
+            border-radius: 20px;
+            box-shadow: 0 15px 40px rgba(150, 112, 219, 0.15);
+            width: 90%;
+            max-width: 600px;
+            margin-top: 30px;
+            display: none;
+            border: 2px solid #e6e6fa;
+        }
+        
+        .wish-form textarea {
+            width: 100%;
+            height: 150px;
+            padding: 20px;
+            border: 2px solid #e6e6fa;
+            border-radius: 15px;
+            font-size: 1.1rem;
+            font-family: 'Montserrat', sans-serif;
+            resize: none;
+            margin-bottom: 20px;
+            font-weight: 400;
+        }
+        
+        .wish-form textarea:focus {
+            outline: none;
+            border-color: #9370db;
+        }
+        
+        /* Animations */
+        @keyframes slideIn {
+            0% {
+                right: -300px;
+            }
+            100% {
+                right: 20px;
+            }
+        }
+        
+        @keyframes fadeIn {
+            0% {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            100% {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        @keyframes floatUp {
+            0% {
+                transform: translateY(100vh) rotate(0deg);
+                opacity: 0;
+            }
+            10% {
+                opacity: 0.8;
+            }
+            90% {
+                opacity: 0.8;
+            }
+            100% {
+                transform: translateY(-100px) rotate(360deg);
+                opacity: 0;
+            }
+        }
+        
+        @keyframes heartBeat {
+            0%, 100% {
+                transform: scale(1);
+            }
+            50% {
+                transform: scale(1.1);
+            }
+        }
+        
+        @keyframes pulse {
+            0% {
+                transform: scale(1);
+                text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.2);
+            }
+            50% {
+                transform: scale(1.05);
+                text-shadow: 2px 2px 6px rgba(0, 0, 0, 0.3);
+            }
+            100% {
+                transform: scale(1);
+                text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.2);
+            }
+        }
+        
+        @keyframes photoReveal {
+            0% {
+                transform: scale(0.8);
+                opacity: 0;
+            }
+            100% {
+                transform: scale(1);
+                opacity: 1;
+            }
+        }
+        
+        /* Responsive */
+        @media (max-width: 768px) {
+            h1 {
+                font-size: 3rem;
+            }
+            h2 {
+                font-size: 2rem;
+            }
+            .birthday-tingi {
+                font-size: 3.2rem;
+            }
+            .photo-frame {
+                width: 90%;
+                height: 300px;
+            }
+            .time-counter {
+                flex-wrap: wrap;
+                gap: 20px;
+            }
+            .time-number {
+                font-size: 2.5rem;
+            }
+            .days-number {
+                font-size: 4rem;
+            }
+            .container {
+                width: 100%;
+                border-radius: 15px;
+            }
+            .page {
+                padding: 25px;
+            }
+            .heart-tree {
+                display: none;
+            }
+            .universe-text {
+                font-size: 2.2rem;
+            }
+            #page2 .letter {
+                font-size: 1.2rem;
+            }
+            #page2 .letter h3 {
+                font-size: 1.6rem;
+            }
+        }
+        
+        /* Additional styling */
+        .heart-icon {
+            color: #ffb6c1;
+            margin: 0 10px;
+            animation: heartBeat 1.5s infinite;
+        }
+        
+        .birthday-date {
+            font-size: 1.5rem;
+            color: #666;
+            margin-top: 20px;
+            font-family: 'Playfair Display', serif;
+            font-weight: 500;
+        }
+        
+        .quote {
+            font-style: italic;
+            color: #9370db;
+            margin-top: 30px;
+            font-size: 1.4rem;
+            text-align: center;
+            font-family: 'Playfair Display', serif;
+            font-weight: 500;
+        }
+        
+        .signature {
+            text-align: right;
+            font-style: italic;
+            margin-top: 20px;
+            font-weight: 600;
+            color: #9370db;
+            font-family: 'Dosis', sans-serif;
+            font-size: 1.4rem;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- Balloons -->
+        <div class="balloons" id="balloons"></div>
+        
+        <!-- Photo Page -->
+        <div class="page active" id="photoPage">
+            <div class="photo-frame">
+                <img src="birthday-photo.jpeg" alt="Birthday Photo" style="width:100%;height:100%;object-fit:cover;">
+            </div>
+            
+            <div class="birthday-tingi">Happy Birthday Tingiii! 🎉</div>
+            
+            <button class="btn" onclick="showPage(1)" style="margin-top: 40px;">
+                Enter the Celebration 🎂
+            </button>
+        </div>
+        
+        <!-- Heart Tree -->
+        <div class="heart-tree" id="heartTree"></div>
+        
+        <!-- Page 1 -->
+        <div class="page" id="page1">
+            <header>
+                <h1>Happy Birthday! 🎂</h1>
+                <h2>My Little Witch 💜</h2>
+                <div class="subtitle">Every moment with you makes my world brighter 😊</div>
+            </header>
+            
+            <div style="text-align: center; padding: 30px 20px;">
+                <div class="universe-text" id="universeText">
+                    The Universe got luckier since
+                </div>
+                
+                <div class="time-counter" id="timeCounter">
+                    <div class="time-unit">
+                        <div class="time-number" id="days">0</div>
+                        <div class="time-label">Days</div>
+                    </div>
+                    <div class="time-unit">
+                        <div class="time-number" id="hours">0</div>
+                        <div class="time-label">Hours</div>
+                    </div>
+                    <div class="time-unit">
+                        <div class="time-number" id="minutes">0</div>
+                        <div class="time-label">Minutes</div>
+                    </div>
+                    <div class="time-unit">
+                        <div class="time-number" id="seconds">0</div>
+                        <div class="time-label">Seconds</div>
+                    </div>
+                </div>
+                
+                <div class="birthday-date">
+                    Born on January 8, 2006 <span class="heart-icon">💜</span>
+                </div>
+                
+                <div class="quote">
+                    "You make every day feel like a celebration"
+                </div>
+                
+                <button class="btn" onclick="showPage(2)">
+                    Open Your Birthday Letters ✉️
+                </button>
+            </div>
+        </div>
+        
+        <!-- Page 2 -->
+        <div class="page" id="page2">
+            <header>
+                <h2>My Birthday Letters 💌</h2>
+            </header>
+            
+            <div class="letter">
+                <h3>Hieeee my little witchh 💜</h3>
+                <p>Happy Birthday my magical queennnnn! ✨ Today is the day the universe decided to bless us and meeeee with the most enchanting, gorgeuoussssss , and beautifulll witch I've ever known and I will ever knowww🔮</p>
+                <p>You cast a spell on me from the very first moment, and I've been happily enchanted ever since 🪄 Every day with you feels like magic, like we're living in our own little fantasy world where only our love exists 🌙</p>
+                <p>You're not just my little witch, you're my everything - my babyyy, my wifeyyy, my sources of happiness, and the small Starr that guides me through the darkest nights ⭐</p>
+                <p>May your life always bubble with happiness, your steps always be perfectly right, and your Biggg Bigg dreams come true cause who gonna take care of me if not you <3 🧹✨</p>
+            </div>
+            
+            <div class="letter">
+                <h3>To My Magical Lovely wife 🌙</h3>
+                <p>On this special day, I want to remind you how absolutely magical ,beautiful and full of badmosiiii you are ✨</p>
+                <p>You've bewitched my heart completely I mean completely babe, and I never want this spell to break 🔮 Every laugh, every smile, every moment with you is pure magic that I treasure more than any anything 📜</p>
+                <p>You're the potion that heals my soul, the spell that makes my heart beat, and the magic that colors my world Thank you for choosing to share your magical self with this ordinary mortal (MEEMEMEMEEE)🥺</p>
+                <p>May your birthday be filled with all the happiness you bring into the world - sparkling laughter, enchanting moments, and moments of pure joy ✨ May all your wishes come true, and may our love grow stronger with every passing moon cycle 🌕</p>
+                <p>You're my favorite person , the spell I never want to break, and the witch who stole my heart forever 💜</p>
+                <p class="signature">
+                    Forever under your spell,<br>Your devoted mortal Ishu Yadav 🐈‍⬛✨
+                </p>
+            </div>
+            
+            <button class="btn" onclick="showPage(3)">
+                Our Happy Days Counter 📅
+            </button>
+        </div>
+        
+        <!-- Page 3 -->
+        <div class="page" id="page3">
+            <header>
+                <h2>Our Happiness Journey 💖</h2>
+            </header>
+            
+            <div class="birthday-counter">
+                <div class="counter-text">Number of happy days in my life:</div>
+                <div class="days-number" id="happyDays">0</div>
+                <div class="days-label">Days since October 20, 2024</div>
+            </div>
+            
+            <div class="happy-days-counter">
+                <div style="font-size: 1.4rem; color: #666; margin-bottom: 15px; font-family: 'Playfair Display', serif; font-weight: 500;">
+                    Every day with you has been a blessing 💜
+                </div>
+                <div style="font-size: 1.2rem; color: #9370db; font-family: 'Montserrat', sans-serif; font-weight: 500;">
+                    "Some people are worth melting for" - and you're definitely one I melt for! 🫠
+                </div>
+            </div>
+            
+            <button class="btn" onclick="showWishForm()">
+                Click to Write a Birthday Wish 🎉
+            </button>
+            
+            <div class="wish-form" id="wishForm">
+                <h3 style="color: #4b0082; margin-bottom: 20px; font-family: 'Playfair Display', serif; font-weight: 600; font-size: 1.8rem;">
+                    Write Your Birthday Wish 💝
+                </h3>
+                <textarea id="birthdayWish" placeholder="Write your birthday wish here... 💌"></textarea>
+                <button class="btn" onclick="saveWish()" style="width: 100%;">
+                    Save My Wish ✨
+                </button>
+                <button class="btn" onclick="closeWishForm()" style="width: 100%; margin-top: 10px; background: #f0ebff; color: #9370db;">
+                    Close
+                </button>
+            </div>
+        </div>
+    </div>
+    
+    <script>
+        // Show specific page and hide others
+        function showPage(pageNumber) {
+            document.querySelectorAll('.page').forEach(page => {
+                page.classList.remove('active');
+            });
+            document.getElementById('page' + pageNumber).classList.add('active');
+            
+            // Start balloons animation
+            if (pageNumber === 1 || pageNumber === 3) {
+                createBalloons();
+            }
+            
+            // Start happy days counter when page 3 is opened
+            if (pageNumber === 3) {
+                startHappyDaysCounter();
+            }
+            
+            // Scroll to top
+            window.scrollTo(0, 0);
+        }
+        
+        // Create heart tree
+        function createHeartTree() {
+            const heartTree = document.getElementById('heartTree');
+            const heartPositions = [
+                {x: 150, y: 250, size: 40},
+                {x: 120, y: 200, size: 35},
+                {x: 180, y: 200, size: 35},
+                {x: 100, y: 150, size: 30},
+                {x: 150, y: 150, size: 35},
+                {x: 200, y: 150, size: 30},
+                {x: 80, y: 100, size: 25},
+                {x: 130, y: 100, size: 30},
+                {x: 170, y: 100, size: 30},
+                {x: 220, y: 100, size: 25},
+                {x: 150, y: 50, size: 40}
+            ];
+            
+            heartPositions.forEach(pos => {
+                const heart = document.createElement('div');
+                heart.classList.add('heart');
+                heart.innerHTML = '💜';
+                heart.style.left = pos.x + 'px';
+                heart.style.top = pos.y + 'px';
+                heart.style.fontSize = pos.size + 'px';
+                heart.style.animationDelay = Math.random() + 's';
+                heartTree.appendChild(heart);
+            });
+        }
+        
+        // Create balloons
+        function createBalloons() {
+            const balloonsContainer = document.getElementById('balloons');
+            balloonsContainer.innerHTML = '';
+            const balloonColors = ['🎈', '🎈', '🎈', '🎈', '🎈'];
+            
+            for (let i = 0; i < 15; i++) {
+                const balloon = document.createElement('div');
+                balloon.classList.add('balloon');
+                balloon.innerHTML = balloonColors[Math.floor(Math.random() * balloonColors.length)];
+                balloon.style.left = Math.random() * 100 + '%';
+                balloon.style.animationDelay = Math.random() * 5 + 's';
+                balloon.style.fontSize = (Math.random() * 30 + 30) + 'px';
+                balloon.style.color = ['#9370db', '#b19cd9', '#d8bfd8', '#ffb6c1', '#ffd1dc'][Math.floor(Math.random() * 5)];
+                balloonsContainer.appendChild(balloon);
+            }
+        }
+        
+        // Calculate time since birthday (Jan 8, 2006)
+        function updateBirthdayCounter() {
+            const birthday = new Date(2006, 0, 8); // January 8, 2006 (month is 0-indexed)
+            const now = new Date();
+            const diff = now - birthday;
+            
+            const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+            const hours = Math.floor((diff % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+            const minutes = Math.floor((diff % (1000 * 60 * 60)) / (1000 * 60));
+            const seconds = Math.floor((diff % (1000 * 60)) / 1000);
+            
+            document.getElementById('days').textContent = days.toLocaleString();
+            document.getElementById('hours').textContent = hours.toString().padStart(2, '0');
+            document.getElementById('minutes').textContent = minutes.toString().padStart(2, '0');
+            document.getElementById('seconds').textContent = seconds.toString().padStart(2, '0');
+        }
+        
+        // Calculate happy days since Oct 20, 2024
+        function startHappyDaysCounter() {
+            const startDate = new Date(2024, 9, 20); // October 20, 2024
+            const now = new Date();
+            const diff = now - startDate;
+            const happyDays = Math.floor(diff / (1000 * 60 * 60 * 24));
+            
+            let count = 0;
+            const happyDaysElement = document.getElementById('happyDays');
+            
+            function updateCounter() {
+                if (count <= happyDays) {
+                    happyDaysElement.textContent = count.toLocaleString();
+                    count++;
+                    setTimeout(updateCounter, 30);
+                }
+            }
+            
+            updateCounter();
+        }
+        
+        // Show wish form
+        function showWishForm() {
+            document.getElementById('wishForm').style.display = 'block';
+        }
+        
+        // Close wish form
+        function closeWishForm() {
+            document.getElementById('wishForm').style.display = 'none';
+            document.getElementById('birthdayWish').value = '';
+        }
+        
+        // Save wish
+        function saveWish() {
+            const wish = document.getElementById('birthdayWish').value;
+            if (wish.trim()) {
+                alert('Your birthday wish has been saved! 💝\n\n"' + wish + '"');
+                closeWishForm();
+            } else {
+                alert('Please write a birthday wish first! 💌');
+            }
+        }
+        
+        // Initialize the page
+        window.onload = function() {
+            createHeartTree();
+            createBalloons();
+            updateBirthdayCounter();
+            
+            // Update the counter every second
+            setInterval(updateBirthdayCounter, 1000);
+            
+            // Animate universe text
+            setTimeout(() => {
+                document.getElementById('universeText').style.animation = 'fadeIn 1s ease-out forwards';
+            }, 2500);
+            
+            setTimeout(() => {
+                document.getElementById('timeCounter').style.animation = 'fadeIn 1s ease-out forwards';
+            }, 3000);
+        };
+    </script>
+</body>
+</html>
